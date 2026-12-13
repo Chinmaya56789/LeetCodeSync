@@ -16,34 +16,37 @@
 class Solution {
 
     public List<List<Integer>> levelOrder(TreeNode root) {
-
-        if (root == null)
-        return new ArrayList<List<Integer>>() ;
-
-        List<List<Integer>> levels = new ArrayList<List<Integer>>();
         
-        Queue<TreeNode> queue = new ArrayDeque<TreeNode>();
-        queue.add(root);
+        Deque<TreeNode>  deque = new ArrayDeque<TreeNode>();
 
-        while(queue.size()>0){
-            ArrayList<Integer> currentLevel = new ArrayList<>();
-            int levelSize = queue.size();
+        List<List<Integer>>  ans = new  ArrayList<List<Integer>>();
 
-            for (int i =0 ;i<levelSize ;i ++){
-                TreeNode currentNode = queue.poll() ;
-                currentLevel.add(currentNode.val);
 
-                if(currentNode.left != null)
-                    queue.add(currentNode.left);
-                if(currentNode.right != null)
-                    queue.add(currentNode.right);
+       if (root == null) return ans;
+       deque.add(root);
+        int level =0 ;
+
+        while( deque.size() >0 ){
+
+            int  size =  deque.size();
+
+            ans.add( new ArrayList<Integer>()) ;
+
+            for (int i =0 ;i <size; i++){
+
+                TreeNode node= deque.pop();
+                List<Integer> lst = ans.get(level);
+                lst.add(node.val);
+
+
+                if ( node.left != null)
+                    deque.add(node.left);
+                if (node.right != null)
+                    deque.add(node.right);
             }
 
-            levels.add(currentLevel);
-
+            level ++;
         }
-
-
-        return levels;
+        return ans ;
     }
 }
